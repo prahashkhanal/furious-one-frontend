@@ -1,0 +1,144 @@
+/* src/pages/Auth.css */
+
+.auth-page-container {
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center;     /* Center vertically */
+  min-height: calc(100vh - var(--navbar-height, 150px)); /* Adjust 150px to your actual navbar height */
+                                                        /* 100vh minus navbar height ensures it's centered in remaining space */
+  background-color: var(--dark-bg); /* Use your app's dark background */
+  color: var(--text-light); /* Light text color */
+  padding: 2rem; /* Add some padding around the container */
+  box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+.auth-form-card {
+  background-color: var(--card-bg); /* Use your app's card background color */
+  padding: 3rem 4rem; /* More padding inside the card */
+  border-radius: 10px;
+  box-shadow: 0 10px 25px var(--shadow-medium); /* Deeper shadow */
+  text-align: center; /* Center text within the card */
+  width: 100%;
+  max-width: 450px; /* Max width for the form card */
+  box-sizing: border-box;
+}
+
+.auth-form-card h2 {
+  color: var(--f1-red); /* F1 Red for headings */
+  margin-bottom: 2rem;
+  font-size: 2.2em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left; /* Align labels/inputs to the left within the group */
+}
+
+.form-group label {
+  display: block; /* Make label take full width */
+  margin-bottom: 0.7rem;
+  font-weight: 600;
+  color: var(--text-medium);
+  font-size: 1.1em;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"], /* Added email type */
+.form-group input[type="password"] {
+  width: 100%;
+  padding: 1.0rem 1.2rem;
+  border: 1px solid var(--border-color); /* Use a subtle border color */
+  border-radius: 8px;
+  background-color: var(--input-bg); /* Darker background for inputs */
+  color: var(--text-light);
+  font-size: 1em;
+  box-sizing: border-box; /* Include padding in width */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: var(--f1-red); /* Red border on focus */
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.3); /* Subtle red glow */
+}
+
+.auth-form-card button[type="submit"] {
+  width: 100%;
+  padding: 1.2rem;
+  background-color: var(--f1-red); /* F1 Red button */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2em;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+  margin-top: 1.5rem; /* Space above button */
+}
+
+.auth-form-card button[type="submit"]:hover:not(:disabled) {
+  background-color: var(--f1-red-dark); /* Darker red on hover */
+}
+
+.auth-form-card button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: var(--error-red); /* Assuming you have an error red variable */
+  background-color: rgba(255, 0, 0, 0.1);
+  padding: 0.8rem;
+  border-radius: 5px;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--error-red);
+}
+
+/* Link to switch between Login/Register */
+.auth-switch-link {
+    margin-top: 1.5rem;
+    font-size: 0.95em;
+    color: var(--text-medium);
+}
+
+.auth-switch-link a {
+    color: var(--f1-red);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-switch-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 600px) {
+  .auth-form-card {
+    padding: 2rem;
+    margin: 1rem; /* Smaller margin on very small screens */
+  }
+  .auth-form-card h2 {
+    font-size: 1.8em;
+  }
+}
+
+/* Define your CSS variables if you haven't already in App.css */
+/* Example for App.css or global styles: */
+/*
+:root {
+  --dark-bg: #1a1a1a;
+  --card-bg: #2a2a2a;
+  --input-bg: #3a3a3a;
+  --f1-red: #e10600;
+  --f1-red-dark: #b80500;
+  --text-light: #f0f0f0;
+  --text-medium: #b0b0b0;
+  --border-color: #555;
+  --shadow-medium: rgba(0, 0, 0, 0.5);
+  --error-red: #ff4d4d;
+  --navbar-height: 150px; // Adjust this to your actual navbar height
+}
+*/

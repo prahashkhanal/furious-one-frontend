@@ -1,0 +1,437 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f5f5f5;
+  color: #222;
+  line-height: 1.6;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar */
+header {
+  background: #111;
+  color: #fff;
+  padding: 2rem 3rem;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+nav h1 {
+  color: #e10600; /* Ferrari Red (F1 red) */
+  font-size: 2rem;
+  font-size: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+nav ul li a:hover {
+  color: #e10600;
+}
+
+/* Hero */
+#hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #e10600;
+  color: #fff;
+}
+
+#hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+#hero p{
+    font-size: 1.2rem;
+}
+
+/* Sections */
+section {
+  padding: 2rem;
+  margin: 1rem auto;
+  width: 95%;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+table th {
+  background: #111;
+  color: #fff;
+}
+
+table tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+table tr:hover {
+  background: #ffecec;
+}
+
+/* News Cards */
+#latest-news {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.news-card {
+  padding: 1rem;
+  border-left: 4px solid #e10600;
+  background: #fefefe;
+  border-radius: 6px;
+}
+
+.news-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.news-card a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #e10600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.news-card a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+#driver-standings table, 
+#constructor-standings table {
+    font-size: 1rem;
+    margin-top: 5rem;
+}
+
+#driver-standings h2,
+#constructor-standings h2{
+    color: #e10600;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+#driver-standings table tr:hover,
+#constructor-standings table tr:hover{
+    background: #ffd6df
+}
+
+html, body, #root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* pushes footer to bottom */
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #222;
+  color: #fff;
+}
+
+
+/* ===== Drivers Page ===== */
+
+#drivers-list {
+  text-align: center;
+}
+
+.driver-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.driver-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.driver-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.driver-card h3 {
+  color: #e10600;
+  margin-bottom: 0.5rem;
+}
+
+.driver-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+
+/* ===== Fixtures Page ===== */
+
+.fixtures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.fixture-card {
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 20px;
+  background-color: #1a1a1a;
+  color: #fff;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fixture-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.round {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.flag-icon {
+  width: 40px;
+  height: auto;
+  border: 1px solid #ddd;
+}
+
+.race-card {
+  perspective: 1000px;
+}
+
+.race-card .card-front,
+.race-card .card-back {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  backface-visibility: hidden;
+  transition: transform 0.6s ease;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.race-card {
+  position: relative;
+  height: 250px;
+}
+
+.card-front {
+  transform: rotateY(0deg);
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  text-align: center;
+}
+
+.race-card:hover .card-front {
+  transform: rotateY(180deg);
+}
+
+.race-card:hover .card-back {
+  transform: rotateY(360deg);
+}
+
+.card-front h3,
+.card-back h3 {
+  color: #e10600;
+  margin-bottom: 0.5rem;
+}
+
+.card-front ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+}
+
+.card-front ul li {
+  padding: 0.2rem 0;
+}
+
+/* ===== Constructors Page ===== */
+
+#constructors-list {
+  text-align: center;
+}
+
+.constructor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.constructor-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.constructor-card img {
+  width: 100px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.constructor-card h3 {
+  color: #e10600;
+  margin-bottom: 0.5rem;
+}
+
+.constructor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ===== Circuits Page ===== */
+
+#circuits-list {
+  text-align: center;
+}
+
+.circuit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.circuit-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.circuit-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.circuit-card h3 {
+  color: #e10600;
+  margin-bottom: 0.5rem;
+}
+
+.circuit-card p {
+  margin: 0.3rem 0;
+}
+
+.circuit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.circuit-card img[alt*="Flag"] {
+  width: 20px;
+  height: 14px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+/* ===== History Page ===== */
+
+#history-list {
+  text-align: center;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.history-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.history-card h3 {
+  color: #e10600;
+  margin-bottom: 0.8rem;
+}
+
+.history-card p {
+  margin: 0.4rem 0;
+}
+
+.history-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
