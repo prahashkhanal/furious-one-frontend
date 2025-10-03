@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import driverImages from '../driverImages';
 import teamLogos from '../teamLogos';
-import './Home.css';
+import './home.css';
 
 function Home() {
   const [champion, setChampion] = useState(null);
